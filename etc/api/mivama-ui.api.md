@@ -519,12 +519,26 @@ export interface DataTableProps<TData> {
 }
 
 // @public (undocumented)
-export function DatePicker(input: DatePickerProps): React_2.JSX.Element;
+export const DatePicker: React_2.ForwardRefExoticComponent<DatePickerProps & React_2.RefAttributes<HTMLButtonElement>>;
 
 // @public (undocumented)
 export interface DatePickerProps {
     // (undocumented)
+    align?: "start" | "center" | "end";
+    // (undocumented)
     className?: string;
+    // (undocumented)
+    date?: Date;
+    // (undocumented)
+    defaultDate?: Date;
+    // (undocumented)
+    disabled?: boolean;
+    // (undocumented)
+    formatDate?: (date: Date) => string;
+    // (undocumented)
+    onDateChange?: (date: Date | undefined) => void;
+    // (undocumented)
+    placeholder?: string;
 }
 
 // @public (undocumented)
@@ -1071,6 +1085,8 @@ export const Sidebar: React_2.ForwardRefExoticComponent<Omit<React_2.ClassAttrib
     side?: "left" | "right";
     variant?: "sidebar" | "floating" | "inset";
     collapsible?: "offcanvas" | "icon" | "none";
+    mobileTitle?: string;
+    mobileDescription?: string;
 }, "ref"> & React_2.RefAttributes<HTMLDivElement>>;
 
 // @public (undocumented)
@@ -1163,16 +1179,22 @@ export const SidebarProvider: React_2.ForwardRefExoticComponent<Omit<React_2.Cla
     defaultOpen?: boolean;
     open?: boolean;
     onOpenChange?: (open: boolean) => void;
+    persistence?: "localStorage" | "cookie" | "none";
+    storageKey?: string;
 }, "ref"> & React_2.RefAttributes<HTMLDivElement>>;
 
 // @public (undocumented)
-export const SidebarRail: React_2.ForwardRefExoticComponent<Omit<React_2.DetailedHTMLProps<React_2.ButtonHTMLAttributes<HTMLButtonElement>, HTMLButtonElement>, "ref"> & React_2.RefAttributes<HTMLButtonElement>>;
+export const SidebarRail: React_2.ForwardRefExoticComponent<Omit<React_2.ClassAttributes<HTMLButtonElement> & React_2.ButtonHTMLAttributes<HTMLButtonElement> & {
+    label?: string;
+}, "ref"> & React_2.RefAttributes<HTMLButtonElement>>;
 
 // @public (undocumented)
 export const SidebarSeparator: React_2.ForwardRefExoticComponent<Omit<Omit<SeparatorProps & React_2.RefAttributes<HTMLDivElement>, "ref"> & React_2.RefAttributes<HTMLDivElement>, "ref"> & React_2.RefAttributes<HTMLDivElement>>;
 
 // @public (undocumented)
-export const SidebarTrigger: React_2.ForwardRefExoticComponent<Omit<ButtonProps & React_2.RefAttributes<HTMLButtonElement>, "ref"> & React_2.RefAttributes<HTMLButtonElement>>;
+export const SidebarTrigger: React_2.ForwardRefExoticComponent<Omit<ButtonProps & React_2.RefAttributes<HTMLButtonElement> & {
+    label?: string;
+}, "ref"> & React_2.RefAttributes<HTMLButtonElement>>;
 
 // @public (undocumented)
 export function Skeleton(input: React.HTMLAttributes<HTMLDivElement>): JSX.Element;

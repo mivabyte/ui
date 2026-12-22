@@ -765,7 +765,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "npm run typecheck && rm -rf dist && npm run build:js && npm run build:css",
+    "build": "npm run typecheck && rm -rf dist && npm run build:js && npm run build:css && cp -r src/fonts dist/fonts",
     "sync:upstream": "node scripts/sync-upstream.mjs",
     "sync:imports": "node scripts/fix-shadcn-imports.mjs",
     "typecheck": "tsc --noEmit",
