@@ -46,6 +46,10 @@ export function Combobox({
           variant="outline"
           role="combobox"
           aria-expanded={open}
+          // The trigger has role=combobox, which never takes its accessible
+          // name from content — expose the selection (or placeholder) so
+          // assistive tech and role+name queries resolve it.
+          aria-label={selected?.label ?? placeholder}
           className={cn("w-full justify-between", className)}
         >
           {selected?.label ?? placeholder}

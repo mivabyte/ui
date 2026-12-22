@@ -5,7 +5,7 @@ interface MessageProps extends React.HTMLAttributes<HTMLDivElement> {
   date?: Date | string
 }
 
-export function Message({ className, date, ...props }: MessageProps) {
+export function Message({ className, date, children, ...props }: MessageProps) {
   return (
     <div className={cn("group relative flex py-3", className)} {...props}>
       {date && (
@@ -13,6 +13,7 @@ export function Message({ className, date, ...props }: MessageProps) {
           <span>{new Date(date).toLocaleDateString()}</span>
         </div>
       )}
+      {children}
     </div>
   )
 }

@@ -30,8 +30,11 @@ test.describe("keyboard-sensitive component families", () => {
 
     const profileItem = page.getByRole("menuitem", { name: "Profile" })
     await expect(profileItem).toBeVisible()
+    await expect(profileItem).toBeFocused()
 
     await page.keyboard.press("ArrowDown")
+    const settingsItem = page.getByRole("menuitem", { name: "Settings" })
+    await expect(settingsItem).toBeFocused()
     await page.keyboard.press("Enter")
 
     await expect(page.getByTestId("menu-action")).toHaveText("settings")
@@ -67,15 +70,18 @@ test.describe("keyboard-sensitive component families", () => {
     page,
   }) => {
     const browserErrors = collectBrowserErrors(page)
-    const input = page.getByLabel("Framework search")
-    await input.focus()
-    await page.keyboard.type("React")
+    const trigger = page.getByRole("combobox", { name: "Select a framework" })
+    await trigger.click()
+
+    const search = page.getByPlaceholder("Search frameworks")
+    await search.fill("React")
 
     const reactItem = page.getByRole("option", { name: "React" })
     await expect(reactItem).toBeVisible()
 
     await page.keyboard.press("ArrowDown")
     await page.keyboard.press("Enter")
+    await expect(page.getByTestId("framework-value")).toHaveText("react")
     expect(browserErrors).toEqual([])
   })
 
@@ -83,7 +89,7 @@ test.describe("keyboard-sensitive component families", () => {
     page,
   }) => {
     const browserErrors = collectBrowserErrors(page)
-    const nextBtn = page.getByLabel("Next slide")
+    const nextBtn = page.getByRole("button", { name: "Next slide" })
     await expect(nextBtn).toBeVisible()
     await nextBtn.focus()
     await page.keyboard.press("Enter")

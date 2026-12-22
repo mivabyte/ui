@@ -13,7 +13,7 @@ import {
   CardHeader,
   CardTitle,
   Separator,
-} from "@mivama-digital/ui"
+} from "ui"
 
 import { ClientShowcase } from "../components/client-showcase"
 
@@ -22,9 +22,7 @@ export default function Page() {
     <main className="mx-auto grid max-w-3xl gap-6 p-8">
       <header className="space-y-2">
         <Badge>shadcn/Radix distribution</Badge>
-        <h1 className="text-3xl font-bold tracking-tight">
-          Mivama UI consumer probe
-        </h1>
+        <h1 className="text-3xl font-bold tracking-tight">UI consumer probe</h1>
         <p className="text-muted-foreground">
           This app imports the packed package through its public exports.
         </p>
@@ -41,8 +39,7 @@ export default function Page() {
           <Alert>
             <AlertTitle>Package CSS loaded</AlertTitle>
             <AlertDescription>
-              The Next App Router fixture imports{" "}
-              <code>@mivama-digital/ui/styles.css</code>.
+              The Next App Router fixture imports <code>ui/styles.css</code>.
             </AlertDescription>
           </Alert>
         </CardContent>

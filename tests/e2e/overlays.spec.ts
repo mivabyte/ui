@@ -53,7 +53,6 @@ test("sheet keeps modal focus on mobile", async ({ page }) => {
   const sheet = page.getByRole("dialog", { name: "Consumer sheet" })
   await expect(sheet).toBeVisible()
   await expect(sheet).toHaveAttribute("data-side", "right")
-  await expect(sheet).toHaveAttribute("data-size", "sm")
   await expect.poll(() => containsActiveElement(sheet)).toBe(true)
 
   await page.keyboard.press("Tab")

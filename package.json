@@ -1,7 +1,7 @@
 {
-  "name": "@mivama-digital/ui",
+  "name": "ui",
   "version": "26.9.10-1",
-  "description": "Shared Mivama design tokens and React UI primitives.",
+  "description": "Self-contained React UI primitives and design tokens (shadcn/ui-compatible).",
   "license": "MIT",
   "private": false,
   "type": "module",
@@ -769,12 +769,12 @@
     "sync:upstream": "node scripts/sync-upstream.mjs",
     "sync:imports": "node scripts/fix-shadcn-imports.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "echo No tests configured yet",
+    "test": "vitest run",
     "audit:source": "node scripts/audit-source.mjs",
     "bundle:check": "node scripts/check-bundle-budgets.mjs",
     "pack:check": "node scripts/check-packed-package.mjs",
     "verify:core": "npm run format:check && npm run audit:source && npm run registry:check && npm run storybook:check && npm run typecheck && npm run build && npm run bundle:check && npm run test:contracts && npm run pack:check && npm run package:lint",
-    "verify": "npm run lint && npm run verify:core && npm run api:check && npm run test:coverage",
+    "verify": "npm run lint && npm run verify:core && npm run api:check && npm run test:coverage && npm run test:e2e",
     "prepublishOnly": "npm run verify",
     "prepare": "npm run build",
     "lint": "eslint .",
@@ -915,5 +915,10 @@
   "bugs": {
     "url": "https://github.com/mivama-digital/ui/issues"
   },
-  "homepage": "https://github.com/mivama-digital/ui#readme"
+  "homepage": "https://github.com/mivama-digital/ui#readme",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "author": ""
 }

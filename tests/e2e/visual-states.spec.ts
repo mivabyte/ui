@@ -44,10 +44,12 @@ test("collapsed sidebar with keyboard focus", async ({ page, browserName }) => {
 
   await page.setViewportSize({ width: 1440, height: 1000 })
   await resetFixture(page)
-  const trigger = page.locator('[data-slot="sidebar-trigger"]')
+  const trigger = page.locator('[data-sidebar="trigger"]')
   await trigger.click()
   await trigger.focus()
-  await expect(trigger).toHaveAttribute("aria-expanded", "false")
+  await expect(
+    page.locator('.peer[data-state][data-side="left"]')
+  ).toHaveAttribute("data-state", "collapsed")
   await expect(trigger).toBeFocused()
   await expect(page).toHaveScreenshot(
     "sidebar-collapsed-focused.png",
@@ -63,10 +65,8 @@ test("mobile sidebar open", async ({ page, browserName }) => {
 
   await page.setViewportSize({ width: 390, height: 844 })
   await resetFixture(page)
-  await page.getByRole("button", { name: "Toggle consumer navigation" }).click()
-  await expect(
-    page.getByRole("dialog", { name: "Consumer navigation" })
-  ).toBeVisible()
+  await page.getByRole("button", { name: "Toggle Sidebar" }).click()
+  await expect(page.getByRole("dialog", { name: "Sidebar" })).toBeVisible()
   await expect(page).toHaveScreenshot(
     "sidebar-mobile-open.png",
     screenshotOptions
